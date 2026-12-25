@@ -1,8 +1,26 @@
 from django import template
+from django.utils.timesince import timesince as django_timesince
 
 register = template.Library()
 
 PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹'
+
+TIMESINCE_UNITS = {
+    'years': 'سال',
+    'year': 'سال',
+    'months': 'ماه',
+    'month': 'ماه',
+    'weeks': 'هفته',
+    'week': 'هفته',
+    'days': 'روز',
+    'day': 'روز',
+    'hours': 'ساعت',
+    'hour': 'ساعت',
+    'minutes': 'دقیقه',
+    'minute': 'دقیقه',
+    'seconds': 'ثانیه',
+    'second': 'ثانیه',
+}
 
 
 def to_persian_numeral(value):
@@ -11,6 +29,18 @@ def to_persian_numeral(value):
     for i, digit in enumerate('0123456789'):
         result = result.replace(digit, PERSIAN_DIGITS[i])
     return result
+
+
+def to_persian_timesince(value):
+    """تبدیل خروجی timesince Django به فارسی"""
+    if value is None:
+        return ''
+    english = django_timesince(value)
+    if not english:
+        return ''
+    for en, fa in TIMESINCE_UNITS.items():
+        english = english.replace(en, fa)
+    return to_persian_numeral(english)
 
 
 @register.filter(name='persian_price')
@@ -23,14 +53,16 @@ def persian_price(value):
         return '۰'
 
     try:
-        # حذف کاراکترهای اضافی و تبدیل به عدد
         num = int(str(value).replace(',', '').replace('٬', '').replace('،', '').strip())
-        # فرمت با کاما
         formatted = f"{num:,}"
-        # تبدیل به فارسی
         return to_persian_numeral(formatted)
     except (ValueError, TypeError):
         return to_persian_numeral(str(value))
+
+
+@register.filter(name='persian_timesince')
+def persian_timesince(value):
+    return to_persian_timesince(value)
 
 
 @register.filter(name='to_persian')
