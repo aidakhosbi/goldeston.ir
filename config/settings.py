@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-qcot7m!6cx-glge0!ldczi&zbu2(vg0q2h-+2$0cac&f+7)a65
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['goldestone.ir' , 'www.goldestone.ir']
+ALLOWED_HOSTS = ['goldestone.ir' , 'www.goldestone.ir', '127.0.0.1', 'localhost']
 
 # Application definition
 
@@ -130,8 +130,8 @@ DATABASES = {
 # DATABASES = {
 #     'default': {
 #         'ENGINE': 'mysql.connector.django',
-#         'NAME': 'yhvwlzia_AR_aidaBD',
-#         'USER': 'yhvwlzia_AR_Aida_gold',
+#         'NAME': 'xrwnpjyv_A_aidaBD',
+#         'USER': 'xrwnpjyv_A_Aida_gold',
 #         'PASSWORD': r'\Ql|6J@Tu.n"GfU[',
 #         'OPTIONS': {
 #             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
@@ -267,18 +267,18 @@ OTP_RESEND_COOLDOWN = 60
 # Session Security
 # =========================
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SECURE = True  # فقط در HTTPS
+SESSION_COOKIE_SECURE = not DEBUG  # فقط در HTTPS
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 7  # 1 week
-SECURE_SSL_REDIRECT = True
-SECURE_HSTS_PRELOAD = True
+SECURE_SSL_REDIRECT = not DEBUG
+SECURE_HSTS_PRELOAD = not DEBUG
 
 # =========================
 # CSRF Security
 # =========================
 CSRF_COOKIE_HTTPONLY = True
-CSRF_COOKIE_SECURE = True  # فقط در HTTPS
+CSRF_COOKIE_SECURE = not DEBUG  # فقط در HTTPS
 CSRF_COOKIE_SAMESITE = "strict"
 
 # =========================
